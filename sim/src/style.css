@@ -1,0 +1,47 @@
+body { margin: 0; min-height: 100vh; color: #ece7de; font: 15px system-ui, sans-serif;
+  background: radial-gradient(circle at 50% 20%, #6b6053, #37312a 75%) fixed; }
+main { max-width: 960px; margin: 0 auto; padding: 24px 16px; display: grid; gap: 20px; justify-items: center; }
+p { margin: 0; color: #d3cabd; text-align: center; }
+svg text { font-family: system-ui, sans-serif; user-select: none; }
+
+.yellow { --color: #ffce1c; } .green { --color: #22b45a; } .red { --color: #f0322f; } .blue { --color: #2563eb; }
+
+#board { position: relative; width: min(100%, 760px); }
+#board svg { display: block; width: 100%; filter: drop-shadow(0 12px 18px rgb(0 0 0 / 45%)); }
+#lcd { position: absolute; left: 11%; top: 69.5%; width: 60.2%; height: 19.4%; border-radius: 3px; background: #10264a; }
+.powered #lcd { background: linear-gradient(#22a4ff, #0a7bf0); box-shadow: 0 0 26px rgb(40 150 255 / 55%); }
+.wire { fill: none; stroke-width: 5; stroke-linecap: round; }
+.lead { fill: none; stroke: #9da1a8; stroke-width: 3; }
+.led .halo { fill: var(--color); filter: blur(14px); opacity: 0; }
+.led .rim { fill: color-mix(in srgb, var(--color) 45%, #222); }
+.led .dome { fill: color-mix(in srgb, var(--color) 50%, #333); }
+.led .shine { fill: #fff; opacity: .45; }
+.led.on .halo { opacity: 1; }
+.led.on .rim { fill: var(--color); }
+.led.on .dome { fill: color-mix(in srgb, var(--color) 55%, #fff); }
+
+#pads { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; width: 100%; }
+.pad { width: 100%; filter: drop-shadow(0 8px 10px rgb(0 0 0 / 40%)); }
+.shell { fill: #cfced3; stroke: #a5a4ab; stroke-width: 2; }
+.dpad { fill: #2b2b30; }
+.button { cursor: pointer; touch-action: none; }
+.button:hover { filter: brightness(1.12); }
+.button.down { transform: translateY(3px); filter: brightness(.75); }
+.cap { fill: var(--color); }
+.key { fill: #fff; font-size: 13px; font-weight: 600; text-anchor: middle; }
+.key.dark { fill: #55545c; }
+.cap-key { font-size: 17px; }
+.yellow .cap-key { fill: #4a3a00; }
+.print { fill: #6d6c74; font-size: 10px; font-weight: 600; text-anchor: middle; }
+.letter { fill: #f3f1ea; font-size: 17px; font-weight: 700; text-anchor: middle; }
+.tape { fill: #333; font-size: 26px; font-weight: 600; text-anchor: middle; }
+
+#controls { display: flex; gap: 16px; align-items: center; }
+/* For touch screens, which have no keyboard to type a name on. */
+#name { display: none; gap: 8px; }
+@media (any-pointer: coarse) { .naming #name { display: flex; } }
+#name input { font: inherit; font-size: 16px; padding: 8px; border: 0; border-radius: 6px; }
+
+#power, #name button { font: inherit; font-weight: 600; color: #fff; background: #b3262e; border: 0; border-radius: 6px; padding: 9px 20px; cursor: pointer; }
+#power:hover { background: #cc323b; }
+details { width: 100%; } pre { max-height: 240px; overflow: auto; white-space: pre-wrap; }

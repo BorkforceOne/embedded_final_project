@@ -36,6 +36,4 @@ uint8_t sd_command(uint8_t cmd, uint32_t arg, uint16_t read);
 void sd_read(uint32_t sector, uint16_t offset, uint8_t * buffer, uint16_t len);
 void sd_write(uint32_t sector, uint8_t * buffer);
 
-uint8_t sd_state;
-
 #endif /* !SDCARD_H */

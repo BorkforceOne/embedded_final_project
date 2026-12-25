@@ -1,0 +1,84 @@
+name: Build
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  # Keep in step with EXPECTED_GCC in CMakeLists.txt.
+  GCC_URL: https://github.com/ZakKemble/avr-gcc-build/releases/download/v16.1.0-1/avr-gcc-16.1.0-x64-linux.tar.bz2
+  GCC_SHA256: 8621ecc6514df50202b58b23b0f8f72f0e535ec35ee40426194e9a15c57692f6
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      matrix:
+        preset: [debug, release]
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install avr-gcc
+        run: |
+          curl -fsSL "$GCC_URL" -o "$RUNNER_TEMP/avr-gcc.tar.bz2"
+          echo "$GCC_SHA256  $RUNNER_TEMP/avr-gcc.tar.bz2" | sha256sum --check
+          mkdir "$RUNNER_TEMP/avr-gcc"
+          tar -xf "$RUNNER_TEMP/avr-gcc.tar.bz2" -C "$RUNNER_TEMP/avr-gcc" --strip-components=1
+          echo "$RUNNER_TEMP/avr-gcc/bin" >> "$GITHUB_PATH"
+
+      - name: Install Ninja
+        run: command -v ninja || (sudo apt-get update && sudo apt-get install -y ninja-build)
+
+      - name: Build
+        run: |
+          cmake --preset ${{ matrix.preset }}
+          cmake --build --preset ${{ matrix.preset }}
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Play the game in the simulator
+        working-directory: sim
+        env:
+          SIMON_HEX: ../build/${{ matrix.preset }}/simon.hex
+        run: |
+          npm ci
+          npm test
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: simon-${{ matrix.preset }}
+          path: |
+            build/${{ matrix.preset }}/simon.hex
+            build/${{ matrix.preset }}/simon.elf
+
+      - name: Build the simulator page
+        if: matrix.preset == 'debug'
+        working-directory: sim
+        run: npm run build
+
+      - uses: actions/upload-pages-artifact@v5
+        if: matrix.preset == 'debug' && github.ref == 'refs/heads/master'
+        with:
+          path: sim/dist
+
+  # Needs Settings > Pages > Source set to "GitHub Actions".
+  publish:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v5

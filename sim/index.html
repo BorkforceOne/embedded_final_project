@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <title>Simon simulator</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+  <main>
+    <div id="board"><canvas id="lcd" role="img" aria-label="LCD: off"></canvas></div>
+    <div id="controls"><button id="power">Power on</button><output id="speed"></output></div>
+    <p id="hint"></p>
+    <form id="name"><input maxlength="3" size="6" aria-label="Name" autocomplete="off"><button>Save</button></form>
+    <div id="pads"></div>
+    <details><summary>Serial output</summary><pre id="serial"></pre></details>
+  </main>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "simon-sim",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --open",
+    "build": "vite build",
+    "test": "node --test \"test/*.test.js\""
+  },
+  "dependencies": {
+    "avr8js": "0.21.1"
+  },
+  "devDependencies": {
+    "vite": "^8.4.6"
+  }
+}
