@@ -37,6 +37,11 @@ svg text { font-family: system-ui, sans-serif; user-select: none; }
 .tape { fill: #333; font-size: 26px; font-weight: 600; text-anchor: middle; }
 
 #controls { display: flex; gap: 16px; align-items: center; }
-#power { font: inherit; font-weight: 600; color: #fff; background: #b3262e; border: 0; border-radius: 6px; padding: 9px 20px; cursor: pointer; }
+/* For touch screens, which have no keyboard to type a name on. */
+#name { display: none; gap: 8px; }
+@media (any-pointer: coarse) { .naming #name { display: flex; } }
+#name input { font: inherit; font-size: 16px; padding: 8px; border: 0; border-radius: 6px; }
+
+#power, #name button { font: inherit; font-weight: 600; color: #fff; background: #b3262e; border: 0; border-radius: 6px; padding: 9px 20px; cursor: pointer; }
 #power:hover { background: #cc323b; }
 details { width: 100%; } pre { max-height: 240px; overflow: auto; white-space: pre-wrap; }

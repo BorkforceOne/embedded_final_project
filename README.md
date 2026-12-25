@@ -3,6 +3,8 @@
 A two-player game of Simon for the ATmega644, with SNES controllers, a 16x2 LCD, a PS/2 keyboard for entering names,
 and music streamed from an SD card.
 
+**[Play it in your browser](https://borkforceone.github.io/embedded_final_project/)**, on a simulated version of the board.
+
 ## Setup (Windows)
 
 Run this in a normal (not administrator) terminal, then open a new one:
@@ -35,10 +37,13 @@ cd sim
 npm install
 npm run dev     # play it in the browser
 npm test        # play scripted games without a browser
+npm run build   # create sim/dist/index.html, one file that can be hosted anywhere
 ```
 
 The simulator runs the real `simon.hex`. The original sound files are missing from this repo, so it uses simple tones;
 see [sim/sounds](sim/sounds/README.md) for how to replace them.
+
+Every push to `master` publishes the simulator to GitHub Pages.
 
 ## Flash
 

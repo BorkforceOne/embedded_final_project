@@ -33,4 +33,5 @@
 
 # Build output and simulator dependencies
 /build/
+/sim/dist/
 node_modules/

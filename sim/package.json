@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite --open",
+    "build": "vite build",
     "test": "node --test \"test/*.test.js\""
   },
   "dependencies": {

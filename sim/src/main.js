@@ -44,10 +44,20 @@ padButtons.forEach((buttons, player) => {
 /** On the name screen, typing goes to the board's PS/2 keyboard instead of the controllers. */
 const enteringName = () => !!machine && / Name: /.test(machine.lcd.lines[0]);
 
+const nameInput = $('#name input');
+$('#name').addEventListener('submit', (event) => {
+  event.preventDefault();
+  if (!enteringName()) return;
+  const erase = Array(3).fill('Backspace');
+  for (const key of [...erase, ...nameInput.value, 'Enter']) machine.keyboard.type(key);
+  nameInput.value = '';
+  nameInput.blur();
+});
+
 const heldKeys = new Map(); // PC key -> [player, button]
 
 addEventListener('keydown', (event) => {
-  if (event.ctrlKey || event.metaKey || event.altKey) return;
+  if (event.ctrlKey || event.metaKey || event.altKey || event.target === nameInput) return;
   const key = event.key.toUpperCase();
   if (heldKeys.has(key)) return; // auto-repeat, which must not type a name either
   if (enteringName()) {
@@ -76,6 +86,7 @@ function setHint() {
     ? 'Type a name of up to three characters, then press Enter. Backspace deletes.'
     : 'Click the controllers or use the keys shown on them. Press Select on the title screen to change your name.';
   if ($('#hint').textContent !== hint) $('#hint').textContent = hint;
+  document.body.classList.toggle('naming', enteringName());
 }
 setHint();
 
@@ -126,7 +137,17 @@ function frame(now) {
   requestAnimationFrame(frame);
 }
 
+function startAudio() {
+  const context = new AudioContext();
+  // The PWM output idles off-centre; remove that constant offset.
+  context.speaker = new BiquadFilterNode(context, { type: 'highpass', frequency: 40 });
+  context.speaker.connect(context.destination);
+  return context;
+}
+
 $('#power').addEventListener('click', async () => {
+  // Browsers only allow sound if it starts directly from the click, before any waiting.
+  audio ??= startAudio();
   const files = await loadFiles();
   const firstStart = !machine;
   // A real card takes a varying time to start, which is what makes each game different.
@@ -135,10 +156,6 @@ $('#power').addEventListener('click', async () => {
   document.body.classList.add('powered');
   $('#power').blur();
   if (!firstStart) return;
-  audio = new AudioContext();
-  // The PWM output idles off-centre; remove that constant offset.
-  audio.speaker = new BiquadFilterNode(audio, { type: 'highpass', frequency: 40 });
-  audio.speaker.connect(audio.destination);
   last = speedSince = performance.now();
   requestAnimationFrame(frame);
 });

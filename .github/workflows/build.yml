@@ -56,3 +56,29 @@ jobs:
           path: |
             build/${{ matrix.preset }}/simon.hex
             build/${{ matrix.preset }}/simon.elf
+
+      - name: Build the simulator page
+        if: matrix.preset == 'debug'
+        working-directory: sim
+        run: npm run build
+
+      - uses: actions/upload-pages-artifact@v5
+        if: matrix.preset == 'debug' && github.ref == 'refs/heads/master'
+        with:
+          path: sim/dist
+
+  # Needs Settings > Pages > Source set to "GitHub Actions".
+  publish:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v5
