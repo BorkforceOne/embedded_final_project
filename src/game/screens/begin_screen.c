@@ -7,6 +7,7 @@
 
 #include <stdint.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include "begin_screen.h"
 #include "turn_screen.h"
 #include "name_select_screen.h"

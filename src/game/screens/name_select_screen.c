@@ -5,6 +5,7 @@
  *  Author: Brandon
  */ 
 
+#include <string.h>
 #include "name_select_screen.h"
 #include "begin_screen.h"
 #include "../screen.h"

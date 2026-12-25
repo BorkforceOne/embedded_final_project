@@ -22,6 +22,7 @@
 #include "lib/port_helpers/port_helpers.h"
 #include "lib/audio/audio.h"
 #include "lib/kb/kb.h"
+#include "lib/lcd/lcd.h"
 #include "lib/snes/snes.h"
 
 // Global variables

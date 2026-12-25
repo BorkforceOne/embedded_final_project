@@ -113,7 +113,7 @@ void audio_update(){
   
 	int8_t i;
   
-	for(i=AUDIO_MAX_TRACKS;i>=0;i--){
+	for(i=AUDIO_MAX_TRACKS-1;i>=0;i--){
     
 		if (audio_files[i].is_playing == FALSE)
 			continue;
@@ -196,7 +196,7 @@ ISR (TIMER2_COMPA_vect)
 	int8_t i;
 	uint16_t total = 0;
 	
-	for(i=AUDIO_MAX_TRACKS;i>=0;i--){
+	for(i=AUDIO_MAX_TRACKS-1;i>=0;i--){
 		if (audio_files[i].is_playing == FALSE)
 			continue;
 		
